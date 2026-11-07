@@ -8,7 +8,7 @@ Connect any output to any dimmable data point:
   - Single dimmer  → connect white (or any single channel)
   - Four dimmers   → connect one channel per light for independent animation
 
-Timing: connect a timer_pulse block set to your desired interval (2–10 s typical).
+Timing: connect a Tick (timer_interval) block set to your desired interval (2–10 s typical).
 Enable: wire an OBS data point or a constant `true` to the `enabled` input.
         The block is disabled by default and will not animate until enabled.
 """
