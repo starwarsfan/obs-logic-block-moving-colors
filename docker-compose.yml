@@ -42,7 +42,7 @@ services:
     # Override with OBS_IMAGE in .env, e.g. to test against a locally built image.
     # Plugins need an OBS with the plugin system (#446); until a release ships it,
     # build one from that branch with ./tools/build-local.sh docker.
-    image: ${OBS_IMAGE:-ghcr.io/starwarsfan/openbridgeserver:2026.7.0-RC3}
+    image: ${OBS_IMAGE:-ghcr.io/abeggled/openbridgeserver:latest}
     restart: unless-stopped
     depends_on:
       mosquitto:
@@ -65,9 +65,9 @@ services:
       OBS_MOSQUITTO__SERVICE_USERNAME: ${OBS_MQTT_USERNAME:-obs}
       OBS_MOSQUITTO__SERVICE_PASSWORD: ${OBS_MQTT_PASSWORD:-changeme}
       # Dev env: omit RELOAD_PID / RELOAD_COMMAND so OBS uses its null defaults (no runtime reload needed)
-      # The default image (2026.7) needs a fixed secret. From 2026.9.1 on, OBS
-      # generates one itself: with such an image, change this to ${OBS_JWT_SECRET:-}.
-      OBS_SECURITY__JWT_SECRET: ${OBS_JWT_SECRET:-dev-secret-change-in-production}
+      # Leave OBS_JWT_SECRET unset: OBS then generates a random secret on the first
+      # start and keeps it in the data volume. Set it only to pin one yourself.
+      OBS_SECURITY__JWT_SECRET: ${OBS_JWT_SECRET:-}
       OBS_SERVER__LOG_LEVEL: ${OBS_LOG_LEVEL:-INFO}
       # Tells OBS to watch this directory for plugin files
       OBS_PLUGINS_DIR: /plugins
