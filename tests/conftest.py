@@ -24,6 +24,14 @@ class NodeTypeDef:
     outputs: list = field(default_factory=list)
     config_schema: dict = field(default_factory=dict)
     color: str = "#475569"
+    # The remaining fields mirror obs.logic.models.NodeTypeDef, so a plugin that sets
+    # one of them is not rejected by the stub. OBS itself decides side effects and
+    # capability for plugins; setting them has no effect there.
+    has_external_side_effect: bool | None = None
+    required_capability: str | None = None
+    hidden_from_palette: bool = False
+    legacy: bool = False
+    help_id: str | None = None
 
 
 def register_node_type(cls):

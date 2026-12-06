@@ -30,6 +30,8 @@ Prefer not to claim the instance over the network? Create the owner on the shell
 docker compose exec obs sh -c 'echo yourpassword | obs-admin auth first-owner admin --password-stdin'
 ```
 
+**Which OBS image:** the stack runs `ghcr.io/starwarsfan/openbridgeserver:2026.7.0-RC3`, an early build of the plugin system ([#446](https://github.com/abeggled/openbridgeserver/issues/446)). It still resets a plugin's state on every run, so the colours do not advance there. Until a release ships the plugin system, build an image from that branch in an OBS checkout with `./tools/build-local.sh docker` and point `OBS_IMAGE` in `.env` at it. The plugin code runs on OBS's Python 3.13, so the CI tests it on 3.13 as well.
+
 ---
 
 ## What `init.py` does

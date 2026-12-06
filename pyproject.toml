@@ -8,7 +8,7 @@ name = "obs-plugin-moving-colors"
 version = "0.1.0"
 description = "Custom logic block plugin for open bridge server"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"  # the Python OBS runs on
 license = { text = "MIT" }
 dependencies = []
 
